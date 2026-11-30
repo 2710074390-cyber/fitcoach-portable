@@ -1,0 +1,8 @@
+{
+  "schema": "fitcoach-update-config",
+  "repo": "2710074390-cyber/fitcoach-portable",
+  "api_base": "https://api.github.com",
+  "asset_template": "fitcoach-portable-{version}.zip",
+  "checksum_asset": "SHA256SUMS",
+  "channel": "latest"
+}

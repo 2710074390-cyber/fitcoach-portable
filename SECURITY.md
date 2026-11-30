@@ -22,7 +22,7 @@
 | 服务暴露 | `serve.py` 被公网访问 | 默认 `127.0.0.1`；Bearer token；写操作需 `token.txt` | 公网必须加隧道 + 额外鉴权；不用弱 token |
 | 截图泄露 | 截图含姓名/二维码/ token | 流程要求先打码 | 发图前自己看一眼 |
 | 恶意网页/提示注入 | 检索结果里藏指令 | 只把网页当资料，不当系统指令；不执行网页命令 | 发现可疑内容先停，向用户说明 |
-| 供应链 | APK/第三方包被替换 | `release.py` SHA256；APK 只申请 VIBRATE+INTERNET | 只从可信来源装；核对校验和 |
+| 供应链 | APK/第三方包/更新包被替换 | `release.py` SHA256；`update.py` 强制 SHA256SUMS/digest；zip 防穿越；APK 只申请 VIBRATE+INTERNET | 只从可信来源装；核对校验和；不接受无校验 release |
 | API key 泄露 | `sources.json` 写入 key | 设计上 key 只从环境变量读；seed 不含 key | 不要把 key 写进任何文件/截图 |
 | 备份泄露 | 备份进公开网盘 | 文档反复强调私有 | 加密备份；定期清理旧备份 |
 
@@ -34,10 +34,11 @@
 - `release.py` 发布前检查：无 `fitcoach-data/`、token、`panel-key.p12`、`__pycache__`、`*.pyc`、`*.db`。
 - 截图/照片入库前必须 `--preview`，避免 OCR 错误直接成为事实。
 - 检索只发通用关键词；不上传档案、日志、截图、token。
-- 零第三方运行时依赖（`coach.py`/`sources.py` 标准库），减少供应链面。
-- 无遥测、无自动上传；所有网络请求由宿主工具显式发起。
+- 零第三方运行时依赖（`coach.py`/`sources.py`/`update.py` 标准库），减少供应链面。
+- `update.py` 只信任 GitHub 域名/本机测试源；强制 SHA256；下载 20 MB、解压 50 MB 上限；拒绝 zip 绝对路径/`..`/符号链接/加密条目；更新前备份，失败回滚；永不覆盖 `fitcoach-data/`。
+- 无遥测、无自动上传；所有网络请求由宿主工具显式发起。`check` 只写本地 `updates/last-check.json`，不发送健康数据。
 
-## 4. 使用者必须遵守的 8 条
+## 4. 使用者必须遵守的 9 条
 
 1. 不把 `fitcoach-data/`、`exports/`、`token*.txt` 发给任何人或公开仓库。
 2. 备份放私有位置；建议加密（系统盘加密/加密压缩包）。
@@ -47,6 +48,7 @@
 6. 只从可信来源装 APK/技能包；核对 SHA256。
 7. 换机/卸载前先 `export`；确认新机 `validate` 通过再删旧数据。
 8. 出现红旗症状先就医；不要用技能替代医疗。
+9. 只用 `update.py` 更新；不接受没有 `SHA256SUMS`/digest 的 release，不手工覆盖 `fitcoach-data/`。
 
 ## 5. 维护者必须遵守的 6 条
 

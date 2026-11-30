@@ -1,6 +1,6 @@
 # SHARE-AND-USE · 怎么分享，以及对方怎么用
 
-> 适用版本：1.5.0。本文分两部分：**分享方法**（你发给别人）与**使用方式**（别人拿到后怎么跑）。
+> 适用版本：1.6.0。本文分两部分：**分享方法**（你发给别人）与**使用方式**（别人拿到后怎么跑）。
 > 一句话：发**不含任何个人数据**的技能包 zip；对方解压/安装后，先 `doctor`，再 `init`，然后建档。
 
 ## 1. 你手里应该有什么
@@ -9,15 +9,15 @@
 
 | 文件 | 用途 | 给谁 |
 |---|---|---|
-| `fitcoach-portable-1.5.0.zip` | 顶层是 `fitcoach-portable/` 文件夹 | 直接发文件、手动拷目录、豆包上传文件夹 |
-| `fitcoach-portable-1.5.0-flat.zip` | `SKILL.md` 在 zip 根目录 | claude.ai 等“上传 zip”入口 |
-| `RELEASE-1.5.0.json` | 文件清单 + 每个文件 SHA256 | 留档/审计 |
+| `fitcoach-portable-1.6.0.zip` | 顶层是 `fitcoach-portable/` 文件夹 | 直接发文件、手动拷目录、豆包上传文件夹 |
+| `fitcoach-portable-1.6.0-flat.zip` | `SKILL.md` 在 zip 根目录 | claude.ai 等“上传 zip”入口 |
+| `RELEASE-1.6.0.json` | 文件清单 + 每个文件 SHA256 | 留档/审计 |
 | `SHA256SUMS` | 两个 zip 的校验和 | 发给对方核对 |
 
 分享前自检：
 
 ```bash
-python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
+python3 scripts/release.py --verify dist/fitcoach-portable-1.6.0.zip
 ```
 
 必须看到 `"ok": true`、`"has_skill": true`、`"forbidden": []`。
@@ -29,11 +29,11 @@ python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
 
 ### A. 直接发给朋友（最常用）
 
-1. 发 `fitcoach-portable-1.5.0.zip` + `SHA256SUMS`。
+1. 发 `fitcoach-portable-1.6.0.zip` + `SHA256SUMS`。
 2. 附一段话（可直接复制）：
 
 ```text
-这是「可移植健身教练」技能包 1.5.0，不含任何人的健康数据。
+这是「可移植健身教练」技能包 1.6.0，不含任何人的健康数据。
 用法：
 1) 解压后把 fitcoach-portable 文件夹放到你的技能目录（或按 README 上传）；
 2) 先跑 python3 scripts/coach.py doctor；
@@ -45,8 +45,8 @@ python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
 3. 对方核对校验和：
 
 ```bash
-shasum -a 256 fitcoach-portable-1.5.0.zip
-# Windows: certutil -hashfile fitcoach-portable-1.5.0.zip SHA256
+shasum -a 256 fitcoach-portable-1.6.0.zip
+# Windows: certutil -hashfile fitcoach-portable-1.6.0.zip SHA256
 ```
 
 4. 传输渠道：飞书/微信文件、邮件附件、私有网盘。**不要发公开群/公开链接**；健康类技能包即使不含数据，也容易被误传成“带个人档案”的版本。
@@ -69,12 +69,12 @@ shasum -a 256 fitcoach-portable-1.5.0.zip
 cd fitcoach-portable
 git init
 git add .
-git commit -m "fitcoach-portable 1.5.0"
+git commit -m "fitcoach-portable 1.6.0"
 ```
 
 - 公开仓库前确认 `LICENSE` 与外部数据许可（见 `references/12-benchmarks.md` 第 5 节）。
 - 仓库根 `.gitignore` 应包含：`fitcoach-data/`、`token*.txt`、`exports/`、`dist/`、`__pycache__/`、`panel-key.p12`、`*.bak`。
-- 团队用可以打 tag：`git tag v1.5.0`；发版说明直接引用 `CHANGELOG.md`。
+- 团队用可以打 tag：`git tag v1.6.0`；发版说明直接引用 `CHANGELOG.md`。
 - **不要**把真实用户数据作为“示例”提交；示例用 `assets/seed/` 与 `examples/`。
 
 ## 3. 对方怎么安装（四种宿主）
@@ -109,7 +109,7 @@ cp -R fitcoach-portable ~/.codex/skills/
 
 ### claude.ai
 
-上传 `fitcoach-portable-1.5.0-flat.zip`；对话中提到训练、饮食、体重、体脂即可触发。
+上传 `fitcoach-portable-1.6.0-flat.zip`；对话中提到训练、饮食、体重、体脂即可触发。
 
 ## 4. 对方第一次用（按顺序，不要跳）
 
@@ -174,7 +174,19 @@ python3 scripts/coach.py export --out backup-$(date +%F).json
 
 备份含完整健康数据，只放私有位置；不要进公开仓库/群聊。
 
-### 升级（换新版本）
+### 升级（优先自动）
+
+```bash
+python3 scripts/update.py check
+python3 scripts/update.py apply --dry-run
+python3 scripts/update.py apply --home ./fitcoach-data --verify
+```
+
+只接受公开 GitHub Release，必须有 `SHA256SUMS`/digest；更新前备份到 `updates/backups/`，不碰 `fitcoach-data/`。失败自动回滚；手动回滚用 `update.py rollback --backup ...`。
+
+> 如果旧包是 1.5.0：它还没有 `update.py`，先手动解压 1.6.0 覆盖一次（保留 `fitcoach-data/`），之后才能自动更新。详见 `references/15-update.md`。
+
+#### 手动升级（无网络/大版本）
 
 ```bash
 # 旧版
@@ -223,7 +235,7 @@ patch/minor 向后兼容；major 先读 `CHANGELOG.md` 的迁移说明。
 ## 9. 分享话术模板（短版）
 
 ```text
-给你一个本地优先的健身教练技能包（1.5.0），不含任何个人数据。
+给你一个本地优先的健身教练技能包（1.6.0），不含任何个人数据。
 解压后按 QUICKSTART.md 装；先跑 doctor，再 init，然后说“按基础教练模式给我建档”。
 它会把计划/训练/饮食/体重存成本地文件，所有数字由脚本算，改计划需要你批准。
 每周说“做周复盘”即可。校验和见 SHA256SUMS。

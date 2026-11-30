@@ -8,12 +8,12 @@
 |---|---|---|---|
 | L1 静态 | `python -m py_compile scripts/*.py` | 语法、导入、明显缩进错误 | `release.py` 门禁 |
 | L2 契约 | `schema/*.json` 可解析；bundle/profile/plan 结构 | 字段名、类型、必填 | `selftest` + 编辑器 |
-| L3 业务 | 通过 CLI 跑确定性函数：targets/trend/rate/volume/expenditure | 算法口径、拒绝语义 | `selftest` 23+ 项 |
+| L3 业务 | 通过 CLI 跑确定性函数：targets/trend/rate/volume/expenditure/update | 算法口径、拒绝语义 | `selftest` 24+ 项 |
 | L4 端到端 | 临时目录完整闭环：init→log→report→proposal→export→import→doctor | 文件状态、投影、版本 | `selftest` |
-| L5 打包 | `release.py` 生成 zip + 检查禁止项 + SHA256 | 隐私、体积、结构 | 发布前 |
+| L5 打包/分发 | `release.py` 生成 zip + 禁止项 + SHA256；GitHub Release + `update.py check` | 隐私、体积、结构、可更新 | 发布前 |
 | L6 人工 | 三场景走查（新手/换机/最坏情况） | 文案、可用性、平台差异 | 每次 minor+ |
 
-## 2. 必须验证的 12 个场景
+## 2. 必须验证的 13 个场景
 
 1. **空目录**：`init` 后 `metrics targets` 退出码 2，`missing` 明确列出缺什么。
 2. **演示闭环**：`init --demo` → `plan next` → 记录一组 → `volume` 计入。
@@ -27,6 +27,7 @@
 10. **导出/导入**：新目录导入后 `validate` 通过，事件按 id 去重，计划版本保持。
 11. **doctor**：演示数据全绿；缺文件/坏日志/token 权限过宽能报错或告警。
 12. **发布包**：`release.py --verify` 通过；无 `fitcoach-data/`、token、私钥、`__pycache__`。
+13. **远端更新**：mock release 的 `check` 识别新版本；`apply --dry-run` 校验 SHA256/解压/版本；坏校验和退出 2；真实 `apply` 后 `fitcoach-data/` 字节不变，`rollback` 回旧版本。
 
 ## 3. 数据不变量（违反即不可信）
 
@@ -42,6 +43,7 @@
 | I8 | 导出的 bundle 可独立导入 | schema + import 去重 + validate |
 | I9 | 发布包不含用户数据/秘密 | `release.py` 结构门禁 |
 | I10 | 无网络也能完成基础教练 | `coach.py` 零第三方依赖；检索缺失时降级并声明 |
+| I11 | 自动更新永不碰用户数据 | `update.py` 复制/备份均排除 `fitcoach-data/`；更新后 `VERSION` 变、数据目录 hash 不变 |
 
 ## 4. 拒绝语义（必须测试）
 
@@ -70,7 +72,7 @@
 | G1 测试 | `py_compile` + `selftest` 全绿 | 阻断打包 |
 | G2 数据 | 无用户数据/token/私钥/缓存；schema 可解析 | 阻断打包 |
 | G3 打包 | 两种 zip；SHA256；manifest；<10 MB | 阻断发布 |
-| G4 分发 | 收包人按 QUICKSTART 独立安装并 `doctor` | 回滚/补文档 |
+| G4 分发 | 收包人按 QUICKSTART 独立安装并 `doctor`；Release 的 `update.py check` 与 `apply --dry-run` 通过 | 回滚/补文档 |
 | G5 复盘 | 记录版本、变更、已知问题、回滚点 | 不进下一个 minor |
 
 ## 7. 手工验收脚本（每次 minor+ 至少走一遍）

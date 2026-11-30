@@ -5,14 +5,19 @@
   python3 scripts/selftest.py
 """
 import json
+import hashlib
+import http.server
 import os
 import shutil
+import socketserver
 import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
@@ -20,6 +25,7 @@ COACH = os.path.join(HERE, "coach.py")
 MIGRATE = os.path.join(HERE, "migrate.py")
 SERVE = os.path.join(HERE, "serve.py")
 SOURCES = os.path.join(HERE, "sources.py")
+UPDATE = os.path.join(HERE, "update.py")
 PY = sys.executable
 TODAY = time.strftime("%Y-%m-%d")
 
@@ -331,6 +337,84 @@ def main():
                             "--set", "takeaway=x"], capture_output=True, text=True)
         assert p.returncode == 2, p.returncode
 
+    def t_update_check_and_apply():
+        mock = os.path.join(root, "update-mock")
+        web = os.path.join(mock, "web")
+        os.makedirs(os.path.join(web, "repos", "test", "fitcoach", "releases"), exist_ok=True)
+        stage_root = os.path.join(mock, "stage")
+        stage = os.path.join(stage_root, "fitcoach-portable-9.9.9")
+        os.makedirs(os.path.join(stage, "scripts"), exist_ok=True)
+        with open(os.path.join(stage, "SKILL.md"), "w", encoding="utf-8") as f:
+            f.write("---\nname: fitcoach-portable\ndisplay_name: test\ndescription: test\n---\n")
+        with open(os.path.join(stage, "VERSION"), "w", encoding="utf-8") as f:
+            f.write("9.9.9\n")
+        with open(os.path.join(stage, "scripts", "coach.py"), "w", encoding="utf-8") as f:
+            f.write("print('ok')\n")
+        zip_path = os.path.join(web, "fitcoach-portable-9.9.9.zip")
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+            for dirpath, _, filenames in os.walk(stage_root):
+                for name in filenames:
+                    absolute = os.path.join(dirpath, name)
+                    rel = os.path.relpath(absolute, stage_root)
+                    z.write(absolute, rel)
+        good_sha = hashlib.sha256(open(zip_path, "rb").read()).hexdigest()
+        sums_path = os.path.join(web, "SHA256SUMS")
+        with open(sums_path, "w", encoding="utf-8") as f:
+            f.write(good_sha + "  fitcoach-portable-9.9.9.zip\n")
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=web, **kwargs)
+
+            def log_message(self, *args):
+                pass
+
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), Handler)
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        state_dir = os.path.join(root, "update-state")
+        env = dict(os.environ, FITCOACH_UPDATE_DIR=state_dir)
+        base = "http://127.0.0.1:%d" % port
+        try:
+            release = {
+                "tag_name": "v9.9.9",
+                "name": "test release",
+                "body": "test notes",
+                "html_url": "https://example.com/release",
+                "published_at": "2026-11-30T00:00:00Z",
+                "prerelease": False,
+                "assets": [
+                    {"name": "fitcoach-portable-9.9.9.zip", "size": os.path.getsize(zip_path),
+                     "browser_download_url": base + "/fitcoach-portable-9.9.9.zip"},
+                    {"name": "SHA256SUMS", "size": os.path.getsize(sums_path),
+                     "browser_download_url": base + "/SHA256SUMS"},
+                ],
+            }
+            with open(os.path.join(web, "repos", "test", "fitcoach", "releases", "latest"), "w",
+                      encoding="utf-8") as f:
+                json.dump(release, f)
+            cmd = [PY, UPDATE, "--api-base", base, "--repo", "test/fitcoach", "--json"]
+            p = subprocess.run(cmd + ["check"], capture_output=True, text=True, env=env)
+            assert p.returncode == 0, p.stdout + p.stderr
+            checked = json.loads(p.stdout)
+            assert checked["latest_version"] == "9.9.9", checked
+            assert checked["update_available"] is True, checked
+            assert checked["checksum_source"] == "sha256sums", checked
+            p = subprocess.run(cmd + ["apply", "--dry-run"], capture_output=True, text=True, env=env)
+            assert p.returncode == 0, p.stdout + p.stderr
+            applied = json.loads(p.stdout)
+            assert applied["would_update"] is True and applied["checksum_verified"] is True, applied
+            assert applied["staged_version"] == "9.9.9", applied
+            # 坏校验和必须拒绝
+            with open(sums_path, "w", encoding="utf-8") as f:
+                f.write("0" * 64 + "  fitcoach-portable-9.9.9.zip\n")
+            p = subprocess.run(cmd + ["apply", "--dry-run"], capture_output=True, text=True, env=env)
+            assert p.returncode == 2, p.stdout + p.stderr
+            assert "SHA256" in p.stdout, p.stdout
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
     def t_refusals():
         empty = os.path.join(root, "empty")
         run("init", home=empty)
@@ -455,6 +539,7 @@ def main():
     check("提案批准→合并→版本 bump", t_proposal)
     check("导出→新目录导入→validate", t_export_import)
     check("doctor 体检 + schema 可解析", t_doctor_and_schema)
+    check("自更新检查 + dry-run + 坏校验和阻断", t_update_check_and_apply)
     check("validate", t_validate)
     check("hub.db 迁移 + 幂等", t_migrate)
     check("serve 兼容端点", t_serve)

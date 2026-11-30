@@ -3,6 +3,20 @@
 > 版本规则：文档/措辞改 patch；新增命令/字段且向后兼容改 minor；事件 schema 或计划结构不兼容改 major。
 > 更早版本未保留逐条记录；1.4.0 为本轮改造前的基线。
 
+## 1.6.0 · 2026-11-30
+
+### 新增能力
+
+- **主动更新** `scripts/update.py`：从公开 GitHub Release 检查新版本；强制 `SHA256SUMS`/asset digest 校验；zip 防路径穿越/符号链接；更新前备份、失败自动回滚；支持 `check` / `apply --dry-run` / `apply` / `rollback` / `status`。
+- **远端配置** `update.json`：仓库、API 基址、资产模板、校验和资产；fork 后只改这一处。
+- **更新文档** `references/15-update.md`：契约、命令、安全边界、发布后验证、失败表。
+- **Schema** `schema/update.schema.json`。
+
+### 测试
+
+- `selftest.py` 从 23 项扩到 24 项：mock GitHub API 的 `check`、`apply --dry-run`、坏 `SHA256SUMS` 阻断。
+- 更新器自身零第三方依赖，Python 3.9+。
+
 ## 1.5.0 · 2026-11-30
 
 ### 新增能力

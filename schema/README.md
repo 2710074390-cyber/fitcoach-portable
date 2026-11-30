@@ -9,6 +9,7 @@
 | `plan.schema.json` | `plan.json`（含 days/exercises 最小结构） |
 | `event.schema.json` | `log.jsonl` 单行事件 |
 | `bundle.schema.json` | `export` 导出的整包 |
+| `update.schema.json` | `update.json` 远端仓库/资产配置 |
 
 注意：
 

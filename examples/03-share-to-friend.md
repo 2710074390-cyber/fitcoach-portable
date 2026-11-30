@@ -1,6 +1,6 @@
 # 示例 3 · 打包分享给朋友 → 对方第一次跑通
 
-> 场景：你维护好了 1.5.0，要发给一位用 Claude Code 的朋友。对方有 Python 3.11。
+> 场景：你维护好了 1.6.0，要发给一位用 Claude Code 的朋友。对方有 Python 3.11。
 
 ## 1. 你：发布前打包
 
@@ -14,11 +14,11 @@ python3 scripts/release.py
 ```json
 {
  "ok": true,
- "version": "1.5.0",
+ "version": "1.6.0",
  "file_count": 60,
  "packages": [
-  {"file": "dist/fitcoach-portable-1.5.0.zip", "layout": "folder", "sha256": "…"},
-  {"file": "dist/fitcoach-portable-1.5.0-flat.zip", "layout": "flat", "sha256": "…"}
+  {"file": "dist/fitcoach-portable-1.6.0.zip", "layout": "folder", "sha256": "…"},
+  {"file": "dist/fitcoach-portable-1.6.0-flat.zip", "layout": "flat", "sha256": "…"}
  ]
 }
 ```
@@ -26,8 +26,8 @@ python3 scripts/release.py
 ## 2. 你：校验并确认无隐私数据
 
 ```bash
-python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
-unzip -l dist/fitcoach-portable-1.5.0.zip | head -30
+python3 scripts/release.py --verify dist/fitcoach-portable-1.6.0.zip
+unzip -l dist/fitcoach-portable-1.6.0.zip | head -30
 ```
 
 必须看到：
@@ -42,14 +42,14 @@ unzip -l dist/fitcoach-portable-1.5.0.zip | head -30
 
 发三个文件：
 
-- `fitcoach-portable-1.5.0.zip`
+- `fitcoach-portable-1.6.0.zip`
 - `SHA256SUMS`
 - （可选）`QUICKSTART.md`
 
 附言：
 
 ```text
-这是「可移植健身教练」1.5.0，不含任何人的健康数据。
+这是「可移植健身教练」1.6.0，不含任何人的健康数据。
 解压后按 QUICKSTART.md 装；先跑 doctor，再 init，然后说“按基础教练模式给我建档”。
 校验和见 SHA256SUMS。
 ```
@@ -57,10 +57,10 @@ unzip -l dist/fitcoach-portable-1.5.0.zip | head -30
 ## 4. 对方：核对 + 安装
 
 ```bash
-shasum -a 256 fitcoach-portable-1.5.0.zip
+shasum -a 256 fitcoach-portable-1.6.0.zip
 # 与 SHA256SUMS 比对
 
-unzip fitcoach-portable-1.5.0.zip
+unzip fitcoach-portable-1.6.0.zip
 mkdir -p ~/.claude/skills
 cp -R fitcoach-portable ~/.claude/skills/
 ```
@@ -76,7 +76,7 @@ python3 scripts/coach.py init
 `doctor` 输出节选：
 
 ```text
-技能版本 1.5.0 · Python 3.11.x
+技能版本 1.6.0 · Python 3.11.x
 数据目录 /Users/xxx/.claude/skills/fitcoach-portable/fitcoach-data
 事件 0 条 · 最近 - · 日志 0.0 KB · 计划 0.1（0 天/0 动作）
 [提示] 未生成 sources.json；多来源检索用包内默认，可跑 sources.py init

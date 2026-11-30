@@ -4,7 +4,7 @@
 
   python3 scripts/release.py                  # 默认跑全量自检后打包
   python3 scripts/release.py --skip-tests     # 只做静态检查与打包
-  python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
+  python3 scripts/release.py --verify dist/fitcoach-portable-1.6.0.zip
 
 产物：
   dist/fitcoach-portable-<ver>.zip       顶层目录 fitcoach-portable/，适合发文件夹/手动安装
@@ -26,19 +26,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 VERSION_FILE = os.path.join(ROOT, "VERSION")
 
-EXCLUDE_DIRS = {"fitcoach-data", "__pycache__", ".git", "dist", ".pytest_cache",
+EXCLUDE_DIRS = {"fitcoach-data", "updates", "__pycache__", ".git", "dist", ".pytest_cache",
                 "node_modules", "exports", ".mypy_cache", ".ruff_cache"}
 EXCLUDE_FILES = {"panel-key.p12", ".DS_Store", "Thumbs.db", "RELEASE.json"}
 EXCLUDE_PATTERNS = ("token*.txt", "*.pyc", "*.pyo", "*.tmp", "*.log", "*.db", "*.sqlite")
 REQUIRED = ["SKILL.md", "VERSION", "LICENSE", "README.md", "QUICKSTART.md", "SHARE-AND-USE.md",
             "CHANGELOG.md", "SECURITY.md",
-            "scripts/coach.py", "scripts/selftest.py", "scripts/release.py",
+            "scripts/coach.py", "scripts/selftest.py", "scripts/release.py", "scripts/update.py",
+            "update.json",
             "references/01-methodology.md", "references/04-data-contract.md",
             "references/12-benchmarks.md", "references/13-skill-lifecycle.md",
-            "references/14-quality-gates.md",
+            "references/14-quality-gates.md", "references/15-update.md",
             "assets/seed/plan-basic-gym.json", "assets/seed/plan-basic-home.json",
             "data/exercises.json", "data/foods.json",
-            "schema/plan.schema.json"]
+            "schema/plan.schema.json", "schema/update.schema.json"]
 
 
 def sha256_file(path):
@@ -141,7 +142,7 @@ def write_zip(out, prefix, files, manifest):
             z.write(abspath, prefix + rel)
         z.writestr(prefix + "RELEASE.json",
                    json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
-    return {"file": out, "sha256": sha256_file(out), "bytes": os.path.getsize(out),
+    return {"file": os.path.basename(out), "sha256": sha256_file(out), "bytes": os.path.getsize(out),
             "layout": manifest["layout"], "files": manifest["file_count"]}
 
 

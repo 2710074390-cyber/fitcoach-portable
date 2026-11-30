@@ -30,7 +30,8 @@ fitcoach-portable/
 ├── SECURITY.md              # 隐私、安全、事件响应
 ├── README-iOS.md            # iOS 分享包使用说明
 ├── README-Android.md        # 安卓分享包使用说明
-├── VERSION                  # 技能版本，如 1.5.0
+├── VERSION                  # 技能版本，如 1.6.0
+├── update.json              # 远端仓库/资产配置
 ├── RELEASE.json             # 发布时自动生成：逐文件 SHA256
 ├── LICENSE                  # 代码 MIT；文档/自建数据 CC BY 4.0
 ├── agents/
@@ -42,10 +43,11 @@ fitcoach-portable/
 │   ├── serve.py             # 可选 HTTP 兼容层
 │   ├── sources.py           # 多来源检索路由/接口检查/证据记录（不联网）
 │   ├── build_android_panel.py  # 可选：把单文件 HTML 打成安卓 WebView APK（v2 签名）
-│   ├── selftest.py          # 端到端自检（23+ 项）
+│   ├── update.py            # GitHub Release 检查/校验/备份/更新/回滚
+│   ├── selftest.py          # 端到端自检（24+ 项）
 │   └── release.py           # 门禁 + 两种 zip + SHA256 + verify
-├── references/              # 01–14：方法学/营养/安全/契约/证据/移植/设备/提问/面板/检索/对标/生命周期/质量
-├── schema/                  # profile/goals/plan/event/bundle JSON Schema
+├── references/              # 01–15：方法学/营养/安全/契约/证据/移植/设备/提问/面板/检索/对标/生命周期/质量/更新
+├── schema/                  # profile/goals/plan/event/bundle/update JSON Schema
 ├── data/
 │   ├── exercises.json       # 动作库 + 容量地标
 │   └── foods.json           # 食物参考值
@@ -105,7 +107,9 @@ fitcoach-portable/
 
 ```bash
 python3 scripts/release.py            # py_compile + selftest + 结构门禁 + 打包
-python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
+python3 scripts/release.py --verify dist/fitcoach-portable-1.6.0.zip
+python3 scripts/update.py check       # 远端 release 可发现
+python3 scripts/update.py apply --dry-run  # 下载/校验/解压通过，不写入
 ```
 
 `release.py` 会生成：
@@ -126,6 +130,8 @@ python3 scripts/release.py --verify dist/fitcoach-portable-1.5.0.zip
 - [ ] 多来源规则写进 SKILL.md：改计划至少两条独立来源，其中一条指南/立场声明/系统综述
 - [ ] `LICENSE` 与参考文献许可不冲突（wger 等 AGPL 项目只通过 API 使用，不复制代码）
 - [ ] 新机器上从零跑通：`init --demo → log → metrics → report → export/import → doctor`
+- [ ] GitHub Release 有 folder/flat zip + `SHA256SUMS`；`update.py check` 与 `apply --dry-run` 通过
+- [ ] `updates/` 不在发布包/仓库中；更新备份不含 `fitcoach-data/`
 - [ ] README/安装说明放在仓库根目录；面向收包人的 `README-iOS.md` / `README-Android.md` 可放在分享包根目录，不塞进 `references/`
 
 ## 8. 数据适配器（按需扩展）

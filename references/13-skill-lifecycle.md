@@ -37,7 +37,7 @@
 | 6 | 周循环 | 每周固定日 | `metrics report` → 只选一个改动 → `proposal add/approve/apply` | 周复盘 + 新计划版本 | 体重看 7 日均值/≥14 天斜率；RIR 未记录单列 | 一次改五项；看单日体重决策 |
 | 7 | 阶段转换 | 8–12 周/目标变化 | 复盘 → 提案改 phase/nutrition/volume → 新版本 | 新阶段计划 | 减载/维持/换目标有明确触发条件 | 无限增肌期；从不减载 |
 | 8 | 数据治理 | 每周/每月/换机 | `export` → 私有备份；`validate`；`doctor` | bundle + 体检 | 备份 ≤14 天；导出可导入；无 token | 只存手机；备份进公开仓库 |
-| 9 | 升级 | 新版本 | 导出 → 替换技能目录 → `import` → `validate` → `selftest` | 新版本 + 旧数据 | major 有迁移脚本；导入去重；计划 hash 正确 | 直接覆盖 `fitcoach-data/` |
+| 9 | 升级 | 新版本 | `update.py check` → `apply --dry-run` → `apply --home ... --verify`；大版本/无网络再走 `export → 替换目录 → import → validate → selftest` | 新版本 + 旧数据 + 备份 | SHA256 校验通过；备份在 `updates/backups/`；`fitcoach-data/` 未变；失败已回滚 | 直接覆盖 `fitcoach-data/`；跳过 dry-run |
 | 10 | 退役/交接 | 不再使用/换人 | 导出最终 bundle → 写交接说明 → 删除本地数据 | 归档包 | 接收人能独立 `doctor` + `report` | 删库不导出；交接无口径 |
 
 ### 2.1 用户数据状态机
@@ -62,7 +62,7 @@
 | 1 | 需求 intake | 用户反馈、失败案例、平台变化 | 归为：bug / 口径 / 新能力 / 文档 / 许可 | 一条可复现的 issue | 能说清“谁在什么场景遇到什么” |
 | 2 | 对标与设计 | `references/12`、官方文档 | 先改契约，再改脚本；写拒绝语义 | 设计说明 + 变更影响面 | 不破坏 append-only/hash/批准流 |
 | 3 | 实现 | 设计 | 改 `coach.py`/引用/模板；同步改测试 | 代码 + 文档 | 每个新命令都有 `--json` 与失败码 |
-| 4 | 验证 | 实现 | `py_compile` → `selftest` → 手工三场景 | 全绿测试 | 23+ 项自检；新能力有正/反用例 |
+| 4 | 验证 | 实现 | `py_compile` → `selftest` → 手工三场景 | 全绿测试 | 24+ 项自检；新能力有正/反用例 |
 | 5 | 打包 | 全绿 | `scripts/release.py` | 两种 zip + SHA256 + manifest | 无用户数据/token/私钥；体积 <10 MB |
 | 6 | 分发 | 包 | 私发/技能平台/仓库 | 安装说明 + 校验和 | 收包人能独立安装并 `doctor` |
 | 7 | 运营 | 使用反馈 | 无遥测：靠用户主动贴 `doctor`/报错；按 issue 分级 | 修复或文档补丁 | 隐私事件 24h 内响应 |
@@ -76,7 +76,7 @@
 | 新命令/新字段，向后兼容 | minor +1 | 文档 + 自检 + 旧 bundle 可导入 |
 | 事件 schema/计划结构不兼容 | major +1 | 迁移脚本 + 回滚说明 + 旧数据演练 |
 
-升级演练固定顺序：`export → 替换目录 → import → validate → doctor → selftest → metrics report`。任何一步失败就回滚到旧目录与旧 bundle。
+升级演练固定顺序：`update.py check → apply --dry-run → apply --verify`；大版本/无网络走 `export → 替换目录 → import → validate → doctor → selftest → metrics report`。任何一步失败就回滚到旧目录与旧 bundle；`update.py` 的自动回滚见 `references/15-update.md`。
 
 ## 4. 交接与退役
 

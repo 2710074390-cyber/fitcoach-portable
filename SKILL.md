@@ -1,7 +1,7 @@
 ---
 name: fitcoach-portable
 display_name: "可移植健身教练"
-description: 循证、可移植、可跨对话续接的健身教练技能，用纯文件保存用户档案与训练/饮食/体成分历史，所有数字由确定性脚本计算，计划修改必须经用户逐条批准。适用于：制定或调整增肌/减脂/力量训练计划；回答“今天练什么/吃多少”；记录训练组、体重、体脂、睡眠与饮食；根据照片估算食物热量；**解析 iPhone/Apple Watch 或安卓手机/手表健康截图并入库**；**自适应热量估算、doctor 体检与发布器**；**可选安卓手机面板（APK）的记录导入**；**多来源证据检索与可选接口（指南/PubMed/食物库/动作库/健康导出）**；做周复盘、平台期判断、减载决策；动作替代与疼痛分级；把旧 hub/其他 App 数据迁移进来；分发或复刻这套技能。只要用户谈到训练、饮食、体重、体脂、恢复、动作、教练或健身数据，就使用本技能。手机分享版默认只启用“基础教练模式”。不提供医疗诊断、处方或用药方案。
+description: 循证、可移植、可跨对话续接的健身教练技能，用纯文件保存用户档案与训练/饮食/体成分历史，所有数字由确定性脚本计算，计划修改必须经用户逐条批准。适用于：制定或调整增肌/减脂/力量训练计划；回答“今天练什么/吃多少”；记录训练组、体重、体脂、睡眠与饮食；根据照片估算食物热量；**解析 iPhone/Apple Watch 或安卓手机/手表健康截图并入库**；**自适应热量估算、doctor 体检、GitHub Release 自更新与发布器**；**可选安卓手机面板（APK）的记录导入**；**多来源证据检索与可选接口（指南/PubMed/食物库/动作库/健康导出）**；做周复盘、平台期判断、减载决策；动作替代与疼痛分级；把旧 hub/其他 App 数据迁移进来；分发或复刻这套技能。只要用户谈到训练、饮食、体重、体脂、恢复、动作、教练或健身数据，就使用本技能。手机分享版默认只启用“基础教练模式”。不提供医疗诊断、处方或用药方案。
 ---
 
 # 可移植健身教练
@@ -22,6 +22,7 @@ description: 循证、可移植、可跨对话续接的健身教练技能，用�
 |---|---|---|
 | 文件档（默认） | 任意能读写文件的 agent | 全部教练功能，跨对话续接 |
 | 多来源检索（默认随包） | 宿主有搜索/抓取/文献接口，或用户能提供 URL/PDF | 本地事实 + 指南/系统综述/数据库；接口缺失时降级到包内基线并明确声明 |
+| 自更新（可选） | GitHub 仓库有公开 release | `update.py` 检查/校验/备份/更新/回滚；不静默更新，不碰 `fitcoach-data/` |
 | 服务档（可选） | 需要多设备同步/自建 Hub | `serve.py` 提供兼容 HTTP，自己套隧道，不默认公网 |
 | 面板档（可选，安卓） | 用户想装一个手机 App 点着练 | 通用 WebView APK：本地计划/组次/休息计时/导出 JSON；不替代教练，不做云同步 |
 
@@ -77,6 +78,9 @@ python3 <skill_dir>/scripts/coach.py metrics brief --json
 | 要做的事 | 命令 |
 |---|---|
 | **环境/数据体检** | `doctor`（首次、换机、异常、发布前） |
+| **检查远端更新** | `python3 <skill_dir>/scripts/update.py check`（只读；写 `updates/last-check.json`） |
+| **预览/应用更新** | `update.py apply --dry-run` / `update.py apply --home ./fitcoach-data --verify` |
+| **更新状态/回滚** | `update.py status` / `update.py rollback --backup updates/backups/...zip` |
 | 建档/改档案 | `profile set --set height_cm=178 --set weight_kg=75 --set sex=m --set birth_year=2001` |
 | 设目标 | `goals set --set phase=bulk --set primary=hypertrophy --set weekly_sessions=4` |
 | 导入计划 | `plan import --file plan.json --version 1.0` |
@@ -338,6 +342,8 @@ python3 <skill_dir>/scripts/build_android_panel.py   --plan <home>/plan.json --o
 - 打包成别的 agent 能装的形式：见 `references/06-porting.md`（Claude Code / Codex / 豆包 / claude.ai 四种装法，以及“双入口 + 渐进披露 + 确定性工具 + 文件状态”的可复用骨架）。
 - 手机分享版（iOS / 安卓通用）：用 `scripts/release.py` 打包，**不要把 `fitcoach-data/` 打进包**；对方装好后先读 `QUICKSTART.md`，再按 `references/07-apple-watch-ios.md` / `references/09-android-health.md` 收截图。数据目录仍放在对方自己的 workspace。
 - 发布与校验：`python3 scripts/release.py` 生成 folder/flat 两种 zip + `SHA256SUMS` + `RELEASE.json`；发人前跑 `--verify`。发布门禁与回滚见 `references/14`，分享话术见 `SHARE-AND-USE.md`。
+- 主动更新：`python3 scripts/update.py check` 只读远端；`apply --dry-run` 先验证；正式 `apply` 会备份到 `updates/backups/` 并排除 `fitcoach-data/`。没有任何校验和、zip 路径穿越、版本不一致都拒绝。详见 `references/15-update.md`。
+- 更新后回滚：`python3 scripts/update.py rollback --backup updates/backups/<旧版本>.zip`；用户数据不动。
 - 安卓面板（可选）：`assets/android-panel/fitcoach-panel.apk` + `assets/android-panel/install.html` + `references/10-android-panel.md`；个性化构建用 `scripts/build_android_panel.py`。APK 只申请 VIBRATE + INTERNET，不打包用户数据/密钥；`panel-key.p12` 留在构建者本机，不要放进分享包。
 - 多来源检索（默认随包）：`references/11-research-and-interfaces.md` + `scripts/sources.py` + `assets/seed/sources.json`。接口清单和配置检查不需要 API key；`usda_fdc` 等需要 key 的接口只从环境变量读，`sources.json` 由用户在自己数据目录生成，不放进分享包。
 
@@ -349,19 +355,22 @@ python3 <skill_dir>/scripts/build_android_panel.py   --plan <home>/plan.json --o
 
 ```bash
 python3 -m py_compile scripts/*.py      # G1 静态
-python3 scripts/selftest.py             # G1 业务+端到端（23+ 项）
+python3 scripts/selftest.py             # G1 业务+端到端（24+ 项）
 python3 scripts/coach.py doctor         # G2 运行体检
 python3 scripts/release.py              # G3 结构+隐私+打包
 python3 scripts/release.py --verify dist/fitcoach-portable-<ver>.zip
+python3 scripts/update.py check         # G4 远端 release 可发现
+python3 scripts/update.py apply --dry-run  # G4 下载/校验/解压通过，不写入
 ```
 
 规则：
 
 1. 任何新能力同时改四处：脚本、`SKILL.md`/references、`selftest`、`CHANGELOG`；缺一处不算完成。
 2. 发布只用 `release.py`，不手工 zip；包内不得有 `fitcoach-data/`、token、exports、截图、`panel-key.p12`、`__pycache__`。
-3. 升级固定顺序：`export → 替换目录 → init → import → validate → doctor → selftest`；`fitcoach-data/` 永不覆盖。
-4. 版本：文档 patch、向后兼容新增 minor、事件/计划结构不兼容 major（附迁移与回滚）。
-5. 对外分享先读 `SHARE-AND-USE.md`；收包人先 `QUICKSTART.md`。发布包不含任何人的健康数据。
+3. 更新只用 `update.py`，不接受没有 SHA256SUMS/digest 的 release；更新前必须有 `updates/backups/`，失败自动回滚。
+4. 升级固定顺序：`export → 替换目录 → init → import → validate → doctor → selftest`；`fitcoach-data/` 永不覆盖。
+5. 版本：文档 patch、向后兼容新增 minor、事件/计划结构不兼容 major（附迁移与回滚）。
+6. 对外分享先读 `SHARE-AND-USE.md`；收包人先 `QUICKSTART.md`。发布包不含任何人的健康数据。
 
 ## 10. 绝对不要
 
@@ -381,3 +390,5 @@ python3 scripts/release.py --verify dist/fitcoach-portable-<ver>.zip
 - 不要把个人健康数据、日志、截图、token 发给外部搜索/API；只发通用关键词。
 - 不要把 `usable=false` 或覆盖不足的自适应消耗直接用于改热量；它只是趋势参考。
 - 不要手工 zip 发布，也不要把 `fitcoach-data/`、exports、截图或 `panel-key.p12` 打进分享包；用 `release.py` 并 `--verify`。
+- 不要静默自动更新，也不要在用户没明确要求时运行 `update.py apply`；`check` 可以只读，`apply` 必须先预览。
+- 不要接受没有 `SHA256SUMS`/asset digest 的 release，不要绕过 zip 路径/符号链接/版本一致性检查。

@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/2710074390-cyber/fitcoach-portable/schema/update.schema.json",
+ "title": "fitcoach-portable update config",
+ "type": "object",
+ "required": ["repo", "api_base"],
+ "properties": {
+  "schema": {"const": "fitcoach-update-config"},
+  "repo": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+   "description": "GitHub owner/name"
+  },
+  "api_base": {
+   "type": "string",
+   "pattern": "^https://",
+   "description": "GitHub API 基址；默认 https://api.github.com"
+  },
+  "asset_template": {
+   "type": "string",
+   "default": "fitcoach-portable-{version}.zip",
+   "description": "release 资产命名模板"
+  },
+  "checksum_asset": {
+   "type": "string",
+   "default": "SHA256SUMS",
+   "description": "校验和资产名"
+  },
+  "channel": {
+   "type": "string",
+   "enum": ["latest"],
+   "default": "latest"
+  }
+ },
+ "additionalProperties": false
+}

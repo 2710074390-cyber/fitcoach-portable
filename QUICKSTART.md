@@ -174,7 +174,24 @@ python3 scripts/coach.py metrics brief --json
 
 备份文件含完整健康数据：只放私有位置，不要进公开仓库/群聊。
 
-## 8. 最小命令卡
+## 8. 更新到新版本
+
+```bash
+python3 scripts/update.py check          # 只检查，不下载
+python3 scripts/update.py apply --dry-run  # 下载/校验/解压，但不覆盖
+python3 scripts/update.py apply --home ./fitcoach-data --verify
+```
+
+- 只接受公开 GitHub Release，且必须有 `SHA256SUMS` 或 asset digest；没有就拒绝。
+- 更新前自动备份到 `updates/backups/`，**不碰 `fitcoach-data/`**。
+- 更新后 `py_compile` 失败、版本不一致或 `doctor` 失败会自动回滚。
+- 想手动退回：
+
+```bash
+python3 scripts/update.py rollback --backup updates/backups/fitcoach-portable-1.6.0-<时间>.zip
+```
+
+## 9. 最小命令卡
 
 | 要做的事 | 命令 |
 |---|---|
@@ -191,8 +208,9 @@ python3 scripts/coach.py metrics brief --json
 | 导出 | `coach.py export --out backup.json` |
 | 自检 | `python3 scripts/selftest.py` |
 | 发布 | `python3 scripts/release.py` |
+| 检查更新 | `python3 scripts/update.py check` |
 
-## 9. 常见问题
+## 10. 常见问题
 
 | 现象 | 先做什么 |
 |---|---|
