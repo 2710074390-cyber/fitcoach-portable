@@ -8,6 +8,7 @@
 ### 新增能力
 
 - **主动更新** `scripts/update.py`：从公开 GitHub Release 检查新版本；强制 `SHA256SUMS`/asset digest 校验；zip 防路径穿越/符号链接；更新前备份、失败自动回滚；支持 `check` / `apply --dry-run` / `apply` / `rollback` / `status`。
+- **下载回退**：release 的 `browser_download_url` 被代理重置时，自动改用同一 asset 的 GitHub API 地址（`Accept: application/octet-stream`），仍不绕过 SHA256。
 - **远端配置** `update.json`：仓库、API 基址、资产模板、校验和资产；fork 后只改这一处。
 - **更新文档** `references/15-update.md`：契约、命令、安全边界、发布后验证、失败表。
 - **Schema** `schema/update.schema.json`。

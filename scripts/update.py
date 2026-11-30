@@ -149,6 +149,9 @@ def read_json_url(url, timeout=30):
     except urllib.error.HTTPError as error:
         if error.code == 404:
             raise UpdateError("远端没有可用的 release: %s" % url, 2)
+        if error.code == 403:
+            raise UpdateError("GitHub API 拒绝请求（HTTP 403，可能是共享 IP 速率限制）；"
+                              "可设置 GITHUB_TOKEN/GH_TOKEN 后重试，或等约 1 小时: %s" % url, 1)
         raise UpdateError("GitHub API 返回 HTTP %d: %s" % (error.code, url), 1)
     except urllib.error.URLError as error:
         raise UpdateError("无法连接 GitHub API: %s（%s）" % (url, error.reason), 1)
@@ -221,7 +224,7 @@ def _is_trusted_url(url, api_base):
     return False
 
 
-def download_url(url, api_base, timeout=60, filename=None, max_bytes=MAX_ZIP_BYTES):
+def download_url(url, api_base, timeout=60, filename=None, max_bytes=MAX_ZIP_BYTES, accept=None):
     if not _is_trusted_url(url, api_base):
         raise UpdateError("拒绝从非 GitHub/非本机地址下载: %s" % url, 2)
     parsed = urllib.parse.urlparse(url)
@@ -232,6 +235,8 @@ def download_url(url, api_base, timeout=60, filename=None, max_bytes=MAX_ZIP_BYT
     digest = hashlib.sha256()
     total = 0
     request = urllib.request.Request(url, headers=_headers())
+    if accept:
+        request.add_header("Accept", accept)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             with open(path, "wb") as out:
@@ -256,6 +261,33 @@ def download_url(url, api_base, timeout=60, filename=None, max_bytes=MAX_ZIP_BYT
     return path, total, digest.hexdigest()
 
 
+def download_asset(asset, api_base, timeout=60, filename=None, max_bytes=MAX_ZIP_BYTES):
+    """优先 browser_download_url；被代理/网络重置时回退 API asset + octet-stream。"""
+    name = filename or _asset_name(asset) or None
+    candidates = []
+    browser = (asset.get("browser_download_url") or "").strip()
+    api = (asset.get("api_url") or "").strip()
+    url = (asset.get("url") or "").strip()
+    if not browser and not api:
+        browser = url
+    elif not api and url and url != browser:
+        api = url
+    if browser:
+        candidates.append((browser, None))
+    if api and api != browser:
+        candidates.append((api, "application/octet-stream"))
+    if not candidates:
+        raise UpdateError("release 资产没有可下载地址", 2)
+    errors = []
+    for url, accept in candidates:
+        try:
+            return download_url(url, api_base, timeout=timeout, filename=name,
+                                max_bytes=max_bytes, accept=accept)
+        except UpdateError as error:
+            errors.append(str(error))
+    raise UpdateError("下载失败（已尝试 %d 个地址）：%s" % (len(candidates), "；".join(errors)), 1)
+
+
 def checksum_for_asset(release, asset, api_base, checksum_name=DEFAULT_CHECKSUM_ASSET, timeout=30):
     digest = (asset.get("digest") or "").strip().lower()
     if digest.startswith("sha256:"):
@@ -263,9 +295,9 @@ def checksum_for_asset(release, asset, api_base, checksum_name=DEFAULT_CHECKSUM_
     checksum_asset = select_checksum_asset(release, checksum_name)
     if not checksum_asset:
         raise UpdateError("release 没有 SHA256SUMS 或 asset digest，拒绝自动更新", 2)
-    checksum_path, _, _ = download_url(
-        checksum_asset.get("browser_download_url") or "",
-        api_base, timeout=timeout, filename="SHA256SUMS", max_bytes=256 * 1024)
+    checksum_path, _, _ = download_asset(
+        checksum_asset, api_base, timeout=timeout, filename="SHA256SUMS",
+        max_bytes=256 * 1024)
     try:
         with open(checksum_path, encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
@@ -414,6 +446,7 @@ def build_check(repo, api_base, timeout=30, asset_template=DEFAULT_ASSET_TEMPLAT
     result["asset"] = {
         "name": _asset_name(asset),
         "url": asset.get("browser_download_url") or "",
+        "api_url": asset.get("url") or "",
         "bytes": asset.get("size"),
         "digest": asset.get("digest") or "",
         "layout": "flat" if _asset_name(asset).endswith("-flat.zip") else "folder",
@@ -455,8 +488,8 @@ def apply_update(repo, api_base, timeout=30, dry_run=False, force=False, home=No
     if not asset:
         raise UpdateError("release 没有可下载资产", 2)
     expected, checksum_source = checksum_for_asset(release, asset, api_base, checksum_name, timeout)
-    zip_path, size, actual = download_url(asset["url"], api_base, timeout=timeout,
-                                          filename=asset["name"])
+    zip_path, size, actual = download_asset(asset, api_base, timeout=timeout,
+                                            filename=asset["name"], max_bytes=MAX_ZIP_BYTES)
     try:
         if actual.lower() != expected.lower():
             raise UpdateError("SHA256 不匹配：期望 %s，实际 %s" % (expected, actual), 2)
