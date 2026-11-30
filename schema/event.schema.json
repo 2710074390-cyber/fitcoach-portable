@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://fitcoach.local/schema/event.schema.json",
+  "title": "fitcoach log.jsonl event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "id", "ts", "type", "data"],
+  "properties": {
+    "v": {"const": 1},
+    "id": {"type": "string", "pattern": "^evt-[0-9a-f]{12}$"},
+    "ts": {"type": "string"},
+    "type": {
+      "enum": ["session", "set", "meal", "body", "recovery", "note",
+               "proposal", "proposal_decision", "plan_change"]
+    },
+    "data": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "session"}}},
+     "then": {"properties": {"data": {"required": ["session_id", "date"]}}}},
+    {"if": {"properties": {"type": {"const": "set"}}},
+     "then": {"properties": {"data": {"required": ["session_id", "day_id", "ex_idx", "set_idx"]}}}},
+    {"if": {"properties": {"type": {"const": "meal"}}},
+     "then": {"properties": {"data": {"required": ["meal_id", "date"]}}}},
+    {"if": {"properties": {"type": {"const": "body"}}},
+     "then": {"properties": {"data": {"required": ["date"]}}}},
+    {"if": {"properties": {"type": {"const": "recovery"}}},
+     "then": {"properties": {"data": {"required": ["date"]}}}},
+    {"if": {"properties": {"type": {"const": "note"}}},
+     "then": {"properties": {"data": {"required": ["text"]}}}},
+    {"if": {"properties": {"type": {"const": "proposal"}}},
+     "then": {"properties": {"data": {"required": ["id", "change"]}}}},
+    {"if": {"properties": {"type": {"const": "proposal_decision"}}},
+     "then": {"properties": {"data": {"required": ["id", "decision"]}}}},
+    {"if": {"properties": {"type": {"const": "plan_change"}}},
+     "then": {"properties": {"data": {"required": ["to", "hash"]}}}}
+  ]
+}

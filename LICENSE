@@ -1,0 +1,18 @@
+FitCoach Portable — 许可与使用边界
+
+一、代码（scripts/*.py、assets/panel.html）
+MIT License。允许商用、修改、再分发，需保留版权声明与许可文本。
+
+二、文档（SKILL.md、references/*）
+CC BY 4.0。允许改编与商用，需署名 "FitCoach Portable" 并标注修改。
+
+三、数据（data/exercises.json、data/foods.json）
+1. exercises.json：本项目自建的动作-肌群-模式映射，CC BY 4.0。
+2. foods.json：常见食物每 100g 参考值，数值来源于公开营养数据库与《中国食物成分表（第6版）》的公开常见值，仅作估算；不保证与任何商业数据库逐条一致。商用前请自行核对授权。
+3. 不包含任何 wger、Hevy、RP、Fitbod 等项目的代码、文案或数据库副本；wger 仅通过其公开 REST API 作为可选适配对象。
+
+四、免责声明
+本技能提供运动与营养教育，不构成医疗建议、诊断或处方。使用者需自行评估健康状况；有疾病、妊娠、术后、进食障碍等情况请咨询医生或注册营养师。
+
+五、隐私
+用户数据（fitcoach-data/）属于敏感个人信息，默认本地存储。发布/分发时不得包含任何用户数据、token、截图或导出包。

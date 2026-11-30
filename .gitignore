@@ -1,0 +1,16 @@
+# 用户数据：默认不提交
+fitcoach-data/
+exports/
+*.bak
+
+# 秘密
+token*.txt
+panel-key.p12
+*.p12
+
+# 构建/缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+.DS_Store

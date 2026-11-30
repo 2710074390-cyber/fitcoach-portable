@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://fitcoach.local/schema/goals.schema.json",
+  "title": "fitcoach goals.json",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "primary": {"type": "string"},
+    "phase": {"enum": ["bulk", "gain", "cut", "loss", "recomp", "maintain"]},
+    "target_weight_kg": {"type": ["number", "null"]},
+    "rate_pct_per_week": {"type": ["number", "null"]},
+    "kcal_target": {"type": ["number", "null"]},
+    "protein_g": {"type": ["number", "null"]},
+    "fat_g": {"type": ["number", "null"]},
+    "weekly_sessions": {"type": "integer", "minimum": 0, "maximum": 14},
+    "deadline": {"type": ["string", "null"]},
+    "notes": {"type": "string"}
+  },
+  "required": ["primary", "phase", "weekly_sessions"]
+}

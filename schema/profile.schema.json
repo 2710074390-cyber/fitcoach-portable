@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://fitcoach.local/schema/profile.schema.json",
+  "title": "fitcoach profile.json",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "name": {"type": "string"},
+    "sex": {"enum": ["m", "f", "other"]},
+    "birth_year": {"type": ["integer", "null"], "minimum": 1900, "maximum": 2100},
+    "height_cm": {"type": ["number", "null"], "minimum": 80, "maximum": 260},
+    "weight_kg": {"type": ["number", "null"], "minimum": 20, "maximum": 400},
+    "lean_kg": {"type": ["number", "null"], "minimum": 10, "maximum": 300},
+    "training_age_years": {"type": "number", "minimum": 0},
+    "days_per_week": {"type": "integer", "minimum": 0, "maximum": 7},
+    "equipment": {"type": "array", "items": {"type": "string"}},
+    "injuries": {"type": "array", "items": {"type": "string"}},
+    "constraints": {"type": "string"},
+    "units": {"enum": ["kg", "lb"]},
+    "timezone": {"type": "string"},
+    "onboarded_on": {"type": ["string", "null"]}
+  },
+  "required": ["sex", "units", "timezone"]
+}

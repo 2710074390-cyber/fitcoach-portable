@@ -1,0 +1,13 @@
+{
+ "primary": "hypertrophy",
+ "phase": "maintain",
+ "target_weight_kg": null,
+ "rate_pct_per_week": null,
+ "kcal_target": null,
+ "protein_g": null,
+ "fat_g": null,
+ "weekly_sessions": 4,
+ "deadline": null,
+ "notes": "",
+ "updated_at": null
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "可移植健身教练"
+  short_description: "循证健身教练：建档、计划、饮食训练记录、手表截图解析、自适应热量、doctor 体检、周复盘与可选安卓面板"
+  default_prompt: "使用 $fitcoach-portable 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

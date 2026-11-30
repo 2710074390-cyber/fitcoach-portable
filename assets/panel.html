@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitCoach 离线训练卡</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1c1b19;--muted:#6f6a61;--line:#e2ddd2;--accent:#0f6b5c;--accent2:#b4611f;--danger:#a33a2a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;padding:18px}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>*{flex:1 1 140px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;color:inherit}
+  textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  button.mini{padding:6px 9px;font-size:12px;border-radius:8px}
+  button.warn{background:var(--accent2)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--accent);font-size:13px}
+  .ex{border-top:1px dashed var(--line);padding:12px 0 4px}
+  .ex:first-of-type{border-top:0}
+  .ex h3{font-size:15px;margin:0 0 2px}
+  .ex .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:2px 4px}
+  td{padding:3px 4px}
+  td input{padding:6px 7px;text-align:center}
+  td.n{width:34px;color:var(--muted);text-align:center}
+  pre{white-space:pre-wrap;word-break:break-all;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;max-height:260px;overflow:auto}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .pill{display:inline-block;background:#e8f2ee;color:var(--accent);border-radius:999px;padding:2px 9px;font-size:12px;margin-left:6px}
+  @media (max-width:520px){body{padding:12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>FitCoach 离线训练卡 <span class="pill">无网络可用</span></h1>
+  <p class="sub">填重量/次数/RIR → 导出 JSON → 交给教练执行 <code>coach.py log import --file</code>。</p>
+
+  <section class="card">
+    <div class="row">
+      <div><label>日期</label><input type="date" id="date"></div>
+      <div><label>训练日</label><select id="daySelect"></select></div>
+    </div>
+    <div class="actions">
+      <button id="loadBtn">载入内置计划</button>
+      <button class="ghost" id="clearBtn">清空草稿</button>
+    </div>
+    <details>
+      <summary>编辑计划 JSON（支持与你 plan.json 同结构）</summary>
+      <textarea id="planJson" spellcheck="false"></textarea>
+      <div class="actions"><button id="applyBtn">应用计划</button></div>
+      <p class="hint">只需 days[].id / name / exercises[].n / sets / reps；其余字段会被忽略。</p>
+    </details>
+  </section>
+
+  <section id="list"></section>
+
+  <section class="card">
+    <div class="actions">
+      <button id="genBtn">生成 payload</button>
+      <button class="ghost" id="dlBtn">下载 JSON</button>
+      <button class="ghost" id="copyBtn">复制</button>
+    </div>
+    <p class="hint" id="status">未生成。</p>
+    <pre id="out">—</pre>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const KEY='fitcoach.panel.v1';
+  const demo={
+    plan_version:'demo-1', phase:'hypertrophy',
+    days:[
+      {id:'push',name:'推日',exercises:[
+        {n:'杠铃平板卧推',sets:4,reps:'6–8'},
+        {n:'坐姿上斜推胸机',sets:3,reps:'8–12'},
+        {n:'器械侧平举',sets:3,reps:'12–15'},
+        {n:'绳索三头下压',sets:3,reps:'10–15'}]},
+      {id:'pull',name:'拉日',exercises:[
+        {n:'引体向上',sets:4,reps:'8–10'},
+        {n:'坐姿绳索划船',sets:4,reps:'10–12'},
+        {n:'面拉',sets:3,reps:'15'},
+        {n:'绳索弯举',sets:3,reps:'10–12'}]},
+      {id:'legs',name:'腿日',exercises:[
+        {n:'杠铃深蹲',sets:4,reps:'6–8'},
+        {n:'罗马尼亚硬拉',sets:3,reps:'8–10'},
+        {n:'腿举',sets:3,reps:'10–12'},
+        {n:'站姿提踵',sets:4,reps:'12–15'}]}
+    ]
+  };
+  let state=load();
+  let plan=state.plan||demo;
+
+  function today(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(){state.plan=plan;state.date=$('#date').value;state.day=$('#daySelect').value;state.values=readValues();localStorage.setItem(KEY,JSON.stringify(state));}
+  function range(reps){const m=String(reps||'').match(/\d+/g);return m?m.map(Number):[8];}
+  function fmt(n){return Number(n).toFixed(1).replace(/\.0$/,'');}
+
+  function init(){
+    $('#date').value=state.date||today();
+    $('#planJson').value=JSON.stringify(plan,null,1);
+    renderDays();
+    render();
+  }
+  function renderDays(){
+    const sel=$('#daySelect');sel.innerHTML='';
+    (plan.days||[]).forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name||d.id;sel.appendChild(o);});
+    if(state.day) sel.value=state.day;
+  }
+  function render(){
+    const days=plan.days||[];
+    const day=days.find(d=>d.id===$('#daySelect').value)||days[0];
+    const list=$('#list');list.innerHTML='';
+    if(!day){list.innerHTML='<section class="card">没有计划。先在下方粘贴 plan.json 或点“载入内置计划”。</section>';return;}
+    state.values=state.values||{};
+    const vals=state.values[day.id]||{};
+    day.exercises.forEach((ex,ei)=>{
+      const card=document.createElement('section');card.className='card';
+      const head=document.createElement('div');head.className='ex';
+      head.innerHTML='<h3>'+ex.n+'</h3><div class="meta">'+(ex.sets||3)+' 组 × '+(ex.reps||'8–12')+'</div>';
+      const table=document.createElement('table');
+      table.innerHTML='<thead><tr><th>组</th><th>重量 kg</th><th>实际次数</th><th>RIR</th><th>类型</th></tr></thead>';
+      const tb=document.createElement('tbody');
+      for(let si=0;si<(ex.sets||3);si++){
+        const key=ei+'-'+si;const v=vals[key]||{};
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td class="n">'+(si+1)+'</td>'+
+          '<td><input inputmode="decimal" data-k="w" data-e="'+ei+'" data-s="'+si+'" value="'+(v.w??'')+'" placeholder="—"></td>'+
+          '<td><input inputmode="numeric" data-k="r" data-e="'+ei+'" data-s="'+si+'" value="'+(v.r??'')+'" placeholder="'+(range(ex.reps)[0])+'"></td>'+
+          '<td><input inputmode="numeric" data-k="rir" data-e="'+ei+'" data-s="'+si+'" value="'+(v.rir??'')+'" placeholder="2"></td>'+
+          '<td><select data-k="t" data-e="'+ei+'" data-s="'+si+'"><option value="work">正式</option><option value="warm">热身</option></select></td>';
+        if(v.t==='warm') tr.querySelector('[data-k=t]').value='warm';
+        tb.appendChild(tr);
+      }
+      table.appendChild(tb);
+      card.appendChild(head);card.appendChild(table);list.appendChild(card);
+    });
+    list.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{snap(el);save();}));
+    $('#status').textContent='未生成。';
+  }
+  function snap(el){
+    const d=plan.days.find(x=>x.id===$('#daySelect').value);if(!d)return;
+    state.values=state.values||{};state.values[d.id]=state.values[d.id]||{};
+    const k=el.dataset.e+'-'+el.dataset.s;state.values[d.id][k]=state.values[d.id][k]||{};
+    state.values[d.id][k][el.dataset.k]=el.value;
+  }
+  function readValues(){
+    const d=plan.days.find(x=>x.id===$('#daySelect').value);if(!d)return state.values||{};
+    const out=state.values||{};out[d.id]=out[d.id]||{};
+    document.querySelectorAll('#list input,#list select').forEach(el=>{
+      const k=el.dataset.e+'-'+el.dataset.s;out[d.id][k]=out[d.id][k]||{};
+      out[d.id][k][el.dataset.k]=el.value;
+    });
+    return out;
+  }
+  function payload(){
+    const days=plan.days||[];const day=days.find(d=>d.id===$('#daySelect').value)||days[0];if(!day)return null;
+    const date=$('#date').value;const sid=date+'-'+day.id;const vals=readValues()[day.id]||{};
+    const sets=[];
+    day.exercises.forEach((ex,ei)=>{
+      for(let si=0;si<(ex.sets||3);si++){
+        const v=vals[ei+'-'+si]||{};
+        const has=(v.w&&v.w!=='')||(v.r&&v.r!=='');
+        if(!has)continue;
+        sets.push({session_id:sid,date,day_id:day.id,ex_idx:ei,set_idx:si,exercise:ex.n,
+          weight_kg:v.w?Number(v.w):null,reps:String(ex.reps||''),reps_done:v.r?Number(v.r):null,
+          rir:v.rir?Number(v.rir):null,set_type:v.t||'work',done:true});
+      }
+    });
+    return {sessions:[{session_id:sid,date,day_id:day.id,source:'panel'}],sets};
+  }
+  function show(){
+    const p=payload();if(!p){$('#status').textContent='没有可导出的计划。';return;}
+    const txt=JSON.stringify(p,null,1);$('#out').textContent=txt;
+    const missing=p.sets.filter(x=>x.set_type!=='warm'&&x.rir===null).length;
+    $('#status').textContent='已生成：'+p.sets.length+' 组'+(missing?'；⚠ '+missing+' 组缺 RIR，容量审计会列为未验证':'；RIR 已填完整')+'。可复制或下载。';
+    return txt;
+  }
+  $('#loadBtn').onclick=()=>{plan=demo;$('#planJson').value=JSON.stringify(plan,null,1);renderDays();render();save();};
+  $('#applyBtn').onclick=()=>{try{const p=JSON.parse($('#planJson').value);if(!p.days||!p.days.length)throw new Error('缺少 days');plan=p;state.values={};renderDays();render();save();}catch(e){alert('计划 JSON 不合法：'+e.message);}};
+  $('#clearBtn').onclick=()=>{if(confirm('清空本机草稿？')){state={};localStorage.removeItem(KEY);plan=demo;init();}};
+  $('#genBtn').onclick=show;
+  $('#dlBtn').onclick=()=>{const t=show();if(!t)return;const b=new Blob([t],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fitcoach-panel-'+$('#date').value+'-'+$('#daySelect').value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+  $('#copyBtn').onclick=async()=>{const t=show();if(!t)return;try{await navigator.clipboard.writeText(t);$('#status').textContent='已复制到剪贴板。';}catch(e){$('#status').textContent='复制失败，请手动选择下方文本。';}};
+  $('#daySelect').onchange=()=>{save();render();};
+  $('#date').onchange=save;
+  window.addEventListener('beforeunload',save);
+  init();
+})();
+</script>
+</body>
+</html>

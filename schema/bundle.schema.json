@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://fitcoach.local/schema/bundle.schema.json",
+  "title": "fitcoach export bundle",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "version", "profile", "goals", "plan", "state", "events"],
+  "properties": {
+    "schema": {"const": "fitcoach-bundle"},
+    "version": {"type": "integer", "minimum": 1, "maximum": 2},
+    "exported_at": {"type": "string"},
+    "home": {"type": "string"},
+    "profile": {"$ref": "profile.schema.json"},
+    "goals": {"$ref": "goals.schema.json"},
+    "plan": {"$ref": "plan.schema.json"},
+    "state": {"type": "object"},
+    "events": {"type": "array", "items": {"$ref": "event.schema.json"}}
+  }
+}

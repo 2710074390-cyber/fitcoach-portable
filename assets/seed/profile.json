@@ -1,0 +1,16 @@
+{
+ "name": "",
+ "sex": "m",
+ "birth_year": null,
+ "height_cm": null,
+ "weight_kg": null,
+ "lean_kg": null,
+ "training_age_years": 0,
+ "days_per_week": 4,
+ "equipment": [],
+ "injuries": [],
+ "constraints": "",
+ "units": "kg",
+ "timezone": "Asia/Shanghai",
+ "onboarded_on": null
+}

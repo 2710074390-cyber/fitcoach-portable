@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-29T00:00:00+08:00",
+  "principles": [
+    "先本地事实，再外部证据；外部证据不能覆盖用户日志。",
+    "改变计划/给出新结论时，至少两个独立来源，其中一个为指南、立场声明或系统综述。",
+    "只看到一个来源时标“单源未交叉验证”，不自动改计划。",
+    "只查通用关键词，不上传个人健康数据、日志、截图或身份信息。",
+    "没打开的页面不算来源；只读到摘要就标 abstract-only。"
+  ],
+  "adapters": {
+    "host_web_search": {
+      "enabled": true,
+      "provider": "host",
+      "auth": "host"
+    },
+    "host_page_fetch": {
+      "enabled": true,
+      "provider": "host",
+      "auth": "host"
+    },
+    "pubmed": {
+      "enabled": true,
+      "provider": "ncbi_eutils",
+      "auth": "none",
+      "api_key_env": "NCBI_API_KEY",
+      "email_env": "NCBI_EMAIL"
+    },
+    "europepmc": {
+      "enabled": false,
+      "provider": "europepmc",
+      "auth": "none"
+    },
+    "openalex": {
+      "enabled": false,
+      "provider": "openalex",
+      "auth": "none"
+    },
+    "crossref": {
+      "enabled": false,
+      "provider": "crossref",
+      "auth": "none"
+    },
+    "cochrane": {
+      "enabled": false,
+      "provider": "cochrane",
+      "auth": "subscription"
+    },
+    "usda_fdc": {
+      "enabled": false,
+      "provider": "usda",
+      "auth": "api_key",
+      "api_key_env": "FDC_API_KEY"
+    },
+    "openfoodfacts": {
+      "enabled": false,
+      "provider": "openfoodfacts",
+      "auth": "none"
+    },
+    "wger": {
+      "enabled": false,
+      "provider": "wger",
+      "auth": "none"
+    },
+    "device_export": {
+      "enabled": true,
+      "provider": "local",
+      "auth": "user-owned"
+    },
+    "custom_json": {
+      "enabled": false,
+      "provider": "custom",
+      "auth": "none/optional",
+      "base_url": ""
+    }
+  }
+}

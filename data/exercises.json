@@ -1,0 +1,1251 @@
+{
+ "schema": "fitcoach-exercise-db",
+ "version": 1,
+ "note": "primary 计 1.0 组，secondary 计 0.5 组；未知动作不计入直接容量并显式列出",
+ "muscles_cn": {
+  "chest": "胸",
+  "back": "背",
+  "quads": "股四",
+  "hamstrings": "腘绳",
+  "glutes": "臀",
+  "adductors": "内收",
+  "side_delts": "侧三角",
+  "rear_delts": "后三角",
+  "front_delts": "前三角",
+  "biceps": "二头",
+  "triceps": "三头",
+  "calves": "小腿",
+  "abs": "腹",
+  "lower_back": "下背",
+  "forearms": "前臂",
+  "traps": "斜方",
+  "cardio": "有氧",
+  "mobility": "灵活性"
+ },
+ "landmarks": {
+  "chest": [
+   10,
+   12,
+   20,
+   22
+  ],
+  "back": [
+   10,
+   14,
+   22,
+   25
+  ],
+  "quads": [
+   8,
+   12,
+   18,
+   20
+  ],
+  "hamstrings": [
+   6,
+   10,
+   16,
+   20
+  ],
+  "glutes": [
+   8,
+   12,
+   20,
+   24
+  ],
+  "adductors": [
+   4,
+   6,
+   12,
+   16
+  ],
+  "side_delts": [
+   8,
+   16,
+   22,
+   26
+  ],
+  "rear_delts": [
+   6,
+   10,
+   16,
+   20
+  ],
+  "front_delts": [
+   6,
+   8,
+   14,
+   18
+  ],
+  "biceps": [
+   8,
+   14,
+   20,
+   26
+  ],
+  "triceps": [
+   6,
+   10,
+   14,
+   18
+  ],
+  "calves": [
+   8,
+   8,
+   16,
+   16
+  ],
+  "abs": [
+   6,
+   10,
+   16,
+   20
+  ],
+  "lower_back": [
+   4,
+   8,
+   14,
+   18
+  ],
+  "forearms": [
+   4,
+   6,
+   12,
+   16
+  ],
+  "traps": [
+   4,
+   8,
+   14,
+   18
+  ]
+ },
+ "exercises": [
+  {
+   "n": "杠铃平板卧推",
+   "en": "Barbell Bench Press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "pattern": "horizontal_push",
+   "equipment": "barbell",
+   "subs": [
+    "哑铃卧推",
+    "器械推胸",
+    "俯卧撑"
+   ],
+   "aliases": [
+    "平板卧推",
+    "卧推",
+    "bench"
+   ]
+  },
+  {
+   "n": "坐姿上斜推胸机",
+   "en": "Machine Incline Press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delts",
+    "triceps"
+   ],
+   "pattern": "horizontal_push",
+   "equipment": "machine",
+   "subs": [
+    "上斜哑铃卧推",
+    "上斜杠铃卧推"
+   ],
+   "aliases": [
+    "上斜推胸",
+    "incline press"
+   ]
+  },
+  {
+   "n": "双杠臂屈伸",
+   "en": "Dips",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [],
+   "pattern": "vertical_push",
+   "equipment": "bodyweight",
+   "subs": [
+    "器械双杠",
+    "窄距俯卧撑"
+   ],
+   "aliases": [
+    "dips",
+    "臂屈伸"
+   ]
+  },
+  {
+   "n": "俯卧撑",
+   "en": "Push-up",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "pattern": "horizontal_push",
+   "equipment": "bodyweight",
+   "subs": [
+    "跪姿俯卧撑",
+    "上斜俯卧撑"
+   ],
+   "aliases": [
+    "pushup"
+   ]
+  },
+  {
+   "n": "哑铃卧推",
+   "en": "Dumbbell Bench Press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "pattern": "horizontal_push",
+   "equipment": "dumbbell",
+   "subs": [
+    "杠铃平板卧推",
+    "器械推胸"
+   ],
+   "aliases": [
+    "db bench"
+   ]
+  },
+  {
+   "n": "器械推胸",
+   "en": "Machine Chest Press",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "pattern": "horizontal_push",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "推胸机"
+   ]
+  },
+  {
+   "n": "绳索夹胸",
+   "en": "Cable Fly",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [],
+   "pattern": "horizontal_push",
+   "equipment": "cable",
+   "subs": [
+    "蝴蝶机夹胸"
+   ],
+   "aliases": [
+    "飞鸟",
+    "fly"
+   ]
+  },
+  {
+   "n": "坐姿肩推机",
+   "en": "Machine Shoulder Press",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "pattern": "vertical_push",
+   "equipment": "machine",
+   "subs": [
+    "哑铃肩推",
+    "杠铃推举"
+   ],
+   "aliases": [
+    "肩推机",
+    "shoulder press"
+   ]
+  },
+  {
+   "n": "器械肩推（对握手柄）",
+   "en": "Machine OHP Neutral",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "pattern": "vertical_push",
+   "equipment": "machine",
+   "subs": [
+    "坐姿肩推机",
+    "哑铃肩推"
+   ],
+   "aliases": [
+    "对握肩推",
+    "neutral ohp"
+   ]
+  },
+  {
+   "n": "杠铃推举",
+   "en": "Overhead Press",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ],
+   "pattern": "vertical_push",
+   "equipment": "barbell",
+   "subs": [
+    "坐姿肩推机",
+    "哑铃肩推"
+   ],
+   "aliases": [
+    "ohp",
+    "站姿推举"
+   ]
+  },
+  {
+   "n": "哑铃肩推",
+   "en": "Dumbbell Shoulder Press",
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "pattern": "vertical_push",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "db press"
+   ]
+  },
+  {
+   "n": "器械侧平举",
+   "en": "Machine Lateral Raise",
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [],
+   "pattern": "abduction",
+   "equipment": "machine",
+   "subs": [
+    "哑铃侧平举",
+    "绳索侧平举"
+   ],
+   "aliases": [
+    "侧平举",
+    "lateral raise"
+   ]
+  },
+  {
+   "n": "绳索侧平举",
+   "en": "Cable Lateral Raise",
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [],
+   "pattern": "abduction",
+   "equipment": "cable",
+   "subs": [
+    "哑铃侧平举",
+    "器械侧平举"
+   ],
+   "aliases": [
+    "cable lateral"
+   ]
+  },
+  {
+   "n": "哑铃侧平举",
+   "en": "Dumbbell Lateral Raise",
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [],
+   "pattern": "abduction",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "db lateral"
+   ]
+  },
+  {
+   "n": "面拉",
+   "en": "Face Pull",
+   "primary": [
+    "rear_delts"
+   ],
+   "secondary": [
+    "back"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "cable",
+   "subs": [
+    "反式蝴蝶机",
+    "俯身飞鸟"
+   ],
+   "aliases": [
+    "facepull"
+   ]
+  },
+  {
+   "n": "反式蝴蝶机",
+   "en": "Reverse Pec Deck",
+   "primary": [
+    "rear_delts"
+   ],
+   "secondary": [
+    "back"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "machine",
+   "subs": [
+    "面拉",
+    "俯身飞鸟"
+   ],
+   "aliases": [
+    "reverse pec deck",
+    "后束蝴蝶机"
+   ]
+  },
+  {
+   "n": "绳索肩外旋",
+   "en": "Cable External Rotation",
+   "primary": [
+    "rear_delts"
+   ],
+   "secondary": [],
+   "pattern": "rotation",
+   "equipment": "cable",
+   "subs": [],
+   "aliases": [
+    "肩外旋"
+   ]
+  },
+  {
+   "n": "引体向上",
+   "en": "Pull-up",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "pattern": "vertical_pull",
+   "equipment": "bodyweight",
+   "subs": [
+    "高位下拉",
+    "辅助引体"
+   ],
+   "aliases": [
+    "pullup",
+    "chin-up"
+   ]
+  },
+  {
+   "n": "辅助引体",
+   "en": "Assisted Pull-up",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "pattern": "vertical_pull",
+   "equipment": "machine",
+   "subs": [
+    "高位下拉",
+    "引体向上"
+   ],
+   "aliases": [
+    "assisted pullup"
+   ]
+  },
+  {
+   "n": "高位下拉",
+   "en": "Lat Pulldown",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "pattern": "vertical_pull",
+   "equipment": "cable",
+   "subs": [
+    "引体向上",
+    "辅助引体"
+   ],
+   "aliases": [
+    "下拉",
+    "pulldown"
+   ]
+  },
+  {
+   "n": "坐姿绳索划船",
+   "en": "Cable Row",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "cable",
+   "subs": [
+    "器械划船（胸前支撑）",
+    "哑铃单臂划船"
+   ],
+   "aliases": [
+    "绳索划船",
+    "seated row"
+   ]
+  },
+  {
+   "n": "器械划船（胸前支撑）",
+   "en": "Chest-Supported Row",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "machine",
+   "subs": [
+    "坐姿绳索划船",
+    "哑铃单臂划船"
+   ],
+   "aliases": [
+    "胸支撑划船",
+    "chest supported row"
+   ]
+  },
+  {
+   "n": "哑铃单臂划船",
+   "en": "One-arm Dumbbell Row",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "单臂划船"
+   ]
+  },
+  {
+   "n": "杠铃俯身划船",
+   "en": "Barbell Bent-over Row",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "lower_back"
+   ],
+   "pattern": "horizontal_pull",
+   "equipment": "barbell",
+   "subs": [
+    "坐姿绳索划船",
+    "器械划船（胸前支撑）"
+   ],
+   "aliases": [
+    "俯身划船",
+    "barbell row"
+   ]
+  },
+  {
+   "n": "直臂下压",
+   "en": "Straight-arm Pulldown",
+   "primary": [
+    "back"
+   ],
+   "secondary": [],
+   "pattern": "vertical_pull",
+   "equipment": "cable",
+   "subs": [],
+   "aliases": [
+    "直臂下拉"
+   ]
+  },
+  {
+   "n": "杠铃深蹲",
+   "en": "Back Squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "lower_back"
+   ],
+   "pattern": "squat_bilateral",
+   "equipment": "barbell",
+   "subs": [
+    "腿举",
+    "保加利亚分腿蹲",
+    "高脚杯深蹲"
+   ],
+   "aliases": [
+    "深蹲",
+    "squat"
+   ]
+  },
+  {
+   "n": "高脚杯深蹲",
+   "en": "Goblet Squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "pattern": "squat_bilateral",
+   "equipment": "dumbbell",
+   "subs": [
+    "杠铃深蹲",
+    "腿举"
+   ],
+   "aliases": [
+    "goblet"
+   ]
+  },
+  {
+   "n": "腿举",
+   "en": "Leg Press",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "pattern": "squat_bilateral",
+   "equipment": "machine",
+   "subs": [
+    "杠铃深蹲",
+    "哈克深蹲"
+   ],
+   "aliases": [
+    "leg press"
+   ]
+  },
+  {
+   "n": "哈克深蹲",
+   "en": "Hack Squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "pattern": "squat_bilateral",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "hack squat"
+   ]
+  },
+  {
+   "n": "保加利亚分腿蹲",
+   "en": "Bulgarian Split Squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "pattern": "squat_unilateral",
+   "equipment": "dumbbell",
+   "subs": [
+    "箭步蹲",
+    "腿举"
+   ],
+   "aliases": [
+    "保加利亚",
+    "bulgarian",
+    "split squat"
+   ]
+  },
+  {
+   "n": "箭步蹲",
+   "en": "Walking Lunge",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "pattern": "squat_unilateral",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "lunge"
+   ]
+  },
+  {
+   "n": "腿屈伸",
+   "en": "Leg Extension",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [],
+   "pattern": "knee_extension",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "leg extension"
+   ]
+  },
+  {
+   "n": "罗马尼亚硬拉",
+   "en": "Romanian Deadlift",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "lower_back"
+   ],
+   "pattern": "hinge",
+   "equipment": "barbell",
+   "subs": [
+    "直腿硬拉",
+    "俯卧/坐姿腿弯举"
+   ],
+   "aliases": [
+    "rdl",
+    "罗马尼亚"
+   ]
+  },
+  {
+   "n": "直腿硬拉",
+   "en": "Stiff-leg Deadlift",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "lower_back"
+   ],
+   "pattern": "hinge",
+   "equipment": "barbell",
+   "subs": [],
+   "aliases": [
+    "stiff leg"
+   ]
+  },
+  {
+   "n": "俯卧/坐姿腿弯举",
+   "en": "Leg Curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [],
+   "pattern": "knee_flexion",
+   "equipment": "machine",
+   "subs": [
+    "罗马尼亚硬拉",
+    "臀推机"
+   ],
+   "aliases": [
+    "腿弯举",
+    "leg curl"
+   ]
+  },
+  {
+   "n": "臀推机",
+   "en": "Hip Thrust",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "pattern": "hinge",
+   "equipment": "machine",
+   "subs": [
+    "罗马尼亚硬拉",
+    "臀桥"
+   ],
+   "aliases": [
+    "hip thrust",
+    "臀推"
+   ]
+  },
+  {
+   "n": "臀桥",
+   "en": "Glute Bridge",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "pattern": "hinge",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "glute bridge"
+   ]
+  },
+  {
+   "n": "坐姿腿内收",
+   "en": "Seated Hip Adduction",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": [],
+   "pattern": "adduction",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "腿内收",
+    "adduction"
+   ]
+  },
+  {
+   "n": "站姿提踵",
+   "en": "Standing Calf Raise",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "pattern": "plantarflexion",
+   "equipment": "machine",
+   "subs": [
+    "坐姿提踵",
+    "腿举提踵"
+   ],
+   "aliases": [
+    "提踵",
+    "calf raise"
+   ]
+  },
+  {
+   "n": "坐姿提踵",
+   "en": "Seated Calf Raise",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "pattern": "plantarflexion",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "seated calf"
+   ]
+  },
+  {
+   "n": "山羊挺身",
+   "en": "45° Back Extension",
+   "primary": [
+    "lower_back"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "pattern": "hinge",
+   "equipment": "bodyweight",
+   "subs": [
+    "罗马尼亚硬拉"
+   ],
+   "aliases": [
+    "山羊挺身",
+    "back extension"
+   ]
+  },
+  {
+   "n": "绳索弯举",
+   "en": "Cable Curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "pattern": "elbow_flexion",
+   "equipment": "cable",
+   "subs": [
+    "哑铃弯举",
+    "锤式弯举"
+   ],
+   "aliases": [
+    "cable curl"
+   ]
+  },
+  {
+   "n": "哑铃弯举",
+   "en": "Dumbbell Curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "pattern": "elbow_flexion",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "db curl"
+   ]
+  },
+  {
+   "n": "锤式弯举",
+   "en": "Hammer Curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "pattern": "elbow_flexion",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "hammer"
+   ]
+  },
+  {
+   "n": "绳索三头下压",
+   "en": "Cable Pushdown",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "pattern": "elbow_extension",
+   "equipment": "cable",
+   "subs": [
+    "过顶臂屈伸",
+    "窄距卧推"
+   ],
+   "aliases": [
+    "三头下压",
+    "pushdown"
+   ]
+  },
+  {
+   "n": "过顶臂屈伸",
+   "en": "Overhead Extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "pattern": "elbow_extension",
+   "equipment": "cable",
+   "subs": [
+    "绳索三头下压"
+   ],
+   "aliases": [
+    "overhead ext"
+   ]
+  },
+  {
+   "n": "窄距卧推",
+   "en": "Close-grip Bench Press",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest"
+   ],
+   "pattern": "elbow_extension",
+   "equipment": "barbell",
+   "subs": [],
+   "aliases": [
+    "close grip bench"
+   ]
+  },
+  {
+   "n": "卷腹",
+   "en": "Crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "flexion",
+   "equipment": "bodyweight",
+   "subs": [
+    "绳索卷腹"
+   ],
+   "aliases": [
+    "crunch"
+   ]
+  },
+  {
+   "n": "绳索卷腹",
+   "en": "Cable Crunch",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "flexion",
+   "equipment": "cable",
+   "subs": [
+    "卷腹"
+   ],
+   "aliases": [
+    "cable crunch"
+   ]
+  },
+  {
+   "n": "双肘支撑直腿举腿",
+   "en": "Elbow-Supported Straight Leg Raise",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "flexion",
+   "equipment": "bodyweight",
+   "subs": [
+    "悬垂屈膝举腿",
+    "屈膝举腿"
+   ],
+   "aliases": [
+    "elbow supported leg raise",
+    "captain's chair leg raise"
+   ]
+  },
+  {
+   "n": "悬垂屈膝举腿",
+   "en": "Hanging Knee Raise",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "pattern": "flexion",
+   "equipment": "bodyweight",
+   "subs": [
+    "悬垂举腿",
+    "卷腹"
+   ],
+   "aliases": [
+    "knee raise"
+   ]
+  },
+  {
+   "n": "平板支撑",
+   "en": "Plank",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "anti_extension",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "plank"
+   ]
+  },
+  {
+   "n": "侧平板支撑",
+   "en": "Side Plank",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "anti_rotation",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "side plank"
+   ]
+  },
+  {
+   "n": "俄罗斯转体",
+   "en": "Russian Twist",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "rotation",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "russian twist"
+   ]
+  },
+  {
+   "n": "绳索卷腹 + 平板支撑",
+   "en": "Cable Crunch + Plank",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [],
+   "pattern": "flexion",
+   "equipment": "cable",
+   "subs": [],
+   "aliases": [
+    "卷腹+平板"
+   ]
+  },
+  {
+   "n": "坡度快走",
+   "en": "Incline Walk",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [],
+   "pattern": "cardio",
+   "equipment": "machine",
+   "subs": [
+    "椭圆机",
+    "单车"
+   ],
+   "aliases": [
+    "快走",
+    "incline walk"
+   ]
+  },
+  {
+   "n": "椭圆机",
+   "en": "Elliptical",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [],
+   "pattern": "cardio",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "elliptical"
+   ]
+  },
+  {
+   "n": "单车",
+   "en": "Stationary Bike",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [],
+   "pattern": "cardio",
+   "equipment": "machine",
+   "subs": [],
+   "aliases": [
+    "bike",
+    "动感单车"
+   ]
+  },
+  {
+   "n": "跑步",
+   "en": "Running",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [],
+   "pattern": "cardio",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "run",
+    "慢跑"
+   ]
+  },
+  {
+   "n": "轻负重小跳（pogo）",
+   "en": "Loaded Pogo Jump",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "pattern": "plyometric",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "pogo",
+    "小跳"
+   ]
+  },
+  {
+   "n": "单杠悬挂",
+   "en": "Dead Hang",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "back"
+   ],
+   "pattern": "hang",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "悬挂",
+    "dead hang"
+   ]
+  },
+  {
+   "n": "农夫行走",
+   "en": "Farmer's Carry",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "traps",
+    "abs"
+   ],
+   "pattern": "carry",
+   "equipment": "dumbbell",
+   "subs": [],
+   "aliases": [
+    "农夫走",
+    "farmer"
+   ]
+  },
+  {
+   "n": "灵活性收尾",
+   "en": "Mobility Finisher",
+   "primary": [
+    "mobility"
+   ],
+   "secondary": [],
+   "pattern": "mobility",
+   "equipment": "bodyweight",
+   "subs": [],
+   "aliases": [
+    "拉伸",
+    "mobility"
+   ]
+  },
+  {
+   "n": "超级组：过顶臂屈伸+锤式弯举",
+   "en": "Overhead Ext + Hammer Curl",
+   "primary": [
+    "triceps",
+    "biceps"
+   ],
+   "secondary": [],
+   "pattern": "superset",
+   "equipment": "cable",
+   "subs": [
+    "绳索三头下压",
+    "绳索弯举"
+   ],
+   "aliases": [
+    "过顶+锤式"
+   ]
+  }
+ ]
+}
