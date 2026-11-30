@@ -80,7 +80,7 @@ def parse_version(value):
     text = str(value or "").strip().lower()
     if text.startswith("v"):
         text = text[1:]
-    core = re.split(r"[+-]", text, 1)[0]
+    core = re.split(r"[+-]", text, maxsplit=1)[0]
     parts = []
     for piece in core.split(".")[:3]:
         match = re.match(r"^(\d+)", piece)
